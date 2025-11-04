@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TESTE SEUS CONHECIMENTOS SOBRE INFECÇÕES SEXUALMENTE TRANSMISSÍVEIS - IST's</title>
+
+<!-- PWA manifest (opcional: inclua manifest.json na mesma pasta se quiser PWA) -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1a1a2e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<style>
+    /* ===== BODY E LAYOUT ===== */
+    :root {
+      --bg-a: #0d0d1a;
+      --bg-b: #1a1a2e;
+      --accent: #1e90ff;
+      --muted: #aaa;
+      --card: rgba(20,20,40,0.95);
+    }
+
+    html,body{
+      height:100%;
+    }
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, var(--bg-a), var(--bg-b));
+        color: #fff;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        justify-content: center;
+        align-items: center;
+        -webkit-font-smoothing:antialiased;
+        -moz-osx-font-smoothing:grayscale;
+    }
+
+    .container {
+        background: var(--card);
+        padding: 26px 30px;
+        border-radius: 14px;
+        box-shadow: 0 8px 40px rgba(0,0,0,0.55);
+        width: 92%;
+        max-width: 720px;
+        text-align: center;
+        transition: 0.22s ease;
+    }
+
+    h1, h2 {
+        margin-bottom: 18px;
+        letter-spacing: 1px;
+        line-height:1.2;
+    }
+
+    label { display:block; margin-top:10px; font-weight:600; color:#ddd; }
+
+    input[type="text"], select, button {
+        margin: 10px 0;
+        padding: 12px 14px;
+        font-size: 16px;
+        border-radius: 10px;
+        border: none;
+        outline: none;
+        box-sizing: border-box;
+    }
+
+    input[type="text"], select {
+        width: 88%;
+        max-width:420px;
+        background: rgba(255,255,255,0.03);
+        color: #fff;
+    }
+
+    select { appearance: none; -webkit-appearance:none; -moz-appearance:none; }
+
+    button {
+        cursor: pointer;
+        background: var(--accent);
+        color: #fff;
+        transition: transform .12s ease, box-shadow .12s ease;
+        box-shadow: 0 8px 22px rgba(30,144,255,0.12);
+        padding: 12px 18px;
+        margin: 8px 6px 0 6px;
+    }
+
+    button:hover { transform: translateY(-3px); box-shadow: 0 18px 36px rgba(30,144,255,0.14); }
+
+    .answer {
+        display: block;
+        margin: 12px auto;
+        padding: 12px;
+        border-radius: 10px;
+        background: rgba(255,255,255,0.04);
+        cursor: pointer;
+        transition: 0.18s;
+        border: 1px solid rgba(255,255,255,0.06);
+        width: calc(100% - 40px);
+        max-width: 640px;
+        text-align:left;
+    }
+
+    .answer:hover { background: rgba(30,144,255,0.06); transform: scale(1.01); }
+
+    .answer.correct { background-color: #28a745 !important; color: #fff; border: 1px solid #28a745; box-shadow: 0 6px 14px rgba(40,167,69,0.12); }
+    .answer.wrong   { background-color: #dc3545 !important; color: #fff; border: 1px solid #dc3545; box-shadow: 0 6px 14px rgba(220,53,69,0.10); }
+
+    #timer {
+        margin-top: 14px;
+        font-weight: 700;
+        font-size: 18px;
+        color: #fff;
+    }
+
+    #footer {
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+        text-align: center;
+        padding: 8px 0;
+        background: rgba(20,20,40,0.95);
+        font-size: 13px;
+        color: var(--muted);
+        border-top: 1px solid rgba(255,255,255,0.04);
+    }
+
+    #infoMessage { margin-top: 10px; color: #ffb84d; min-height:18px; }
+
+    /* Responsividade */
+    @media (max-width:480px){
+      .container { padding:20px; border-radius:10px; width:96%; }
+      input[type="text"], select { width:92%; }
+      .answer { width: calc(100% - 28px); }
+    }
+</style>
+</head>
+<body>
+
+<div class="container" id="startScreen" aria-live="polite">
+    <h1>TESTE SEUS CONHECIMENTOS SOBRE INFECÇÕES SEXUALMENTE TRANSMISSÍVEIS - IST's</h1>
+
+    <label for="playerName">Qual seu nome?</label>
+    <input type="text" id="playerName" placeholder="Digite seu nome" autocomplete="name">
+
+    <label for="questionCount">Quantidade de perguntas</label>
+    <select id="questionCount" aria-label="Quantidade de perguntas">
+        <option value="10">10</option>
+        <option value="20">20</option>
+        <option value="50">50</option>
+    </select>
+
+    <label for="timerSelect">Cronômetro</label>
+    <select id="timerSelect" aria-label="Cronômetro">
+        <option value="none">Sem cronômetro</option>
+        <option value="20">20s</option>
+        <option value="10">10s</option>
+        <option value="5">5s</option>
+    </select>
+
+    <label for="soundToggle" style="display:inline-block; margin-top:8px;">Som</label>
+    <input type="checkbox" id="soundToggle" checked style="vertical-align:middle; margin-left:8px;">
+
+    <div style="margin-top:14px;">
+      <button id="startBtn" aria-label="Iniciar quiz">Iniciar Quiz</button>
+      <button id="infoBtn" aria-label="Informações">Informações</button>
+    </div>
+
+    <div id="infoMessage" role="status"></div>
+</div>
+
+<!-- Quiz area -->
+<div class="container" id="quizContainer" style="display:none;">
+    <h2 id="questionText"></h2>
+    <div id="answers" role="list"></div>
+    <div id="timer" style="display:none;">Tempo: <span id="timeLeft"></span>s</div>
+</div>
+
+<!-- Result -->
+<div class="container" id="resultContainer" style="display:none;">
+    <h2>Resultado</h2>
+    <p id="score"></p>
+    <button id="restartBtn">Recomeçar</button>
+</div>
+
+<div id="footer">by Yone Araujo</div>
+
+<!-- Sons -->
+<audio id="correctSound" src="https://www.soundjay.com/buttons/sounds/button-3.mp3" preload="auto"></audio>
+<audio id="wrongSound" src="https://www.soundjay.com/buttons/sounds/button-10.mp3" preload="auto"></audio>
+
+<!-- script externo (app.js) — Na PARTE 2 você receberá todo o app.js com 60 perguntas -->
+<script src="app.js"></script>
+
+<!-- registra service worker no load (se houver sw.js) -->
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(()=>{/* silencioso se não houver */});
+  });
+}
+</script>
+
+</body>
+</html>
